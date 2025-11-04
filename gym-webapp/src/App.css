@@ -1,0 +1,147 @@
+#root {
+  margin: 0;
+  padding: 0;
+  text-align: initial;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Custom UI for Gym Diary WebApp — обновлённый дизайн */
+.container {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  /* базовый нижний отступ; расширяется только когда есть bottom-sheet */
+  padding-bottom: 16px;
+  color: var(--text);
+}
+
+.has-bottom-sheet { padding-bottom: 220px; }
+
+.header { position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, rgba(0,0,0,0.25), transparent 60%); backdrop-filter: saturate(120%) blur(6px); padding: 6px 0 4px; }
+.header-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.title { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.title h1 { margin: 0; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; font-size: clamp(20px, 2.4vw, 28px); }
+.title .badge { font-size: 12px; color: var(--hint); background: color-mix(in oklab, var(--card) 95%, var(--bg)); border: 1px solid var(--border); padding: 4px 8px; border-radius: 999px; }
+.subtitle { text-align: center; margin: 2px 0 6px; font-size: 13px; color: color-mix(in oklab, var(--hint) 90%, transparent); }
+
+/* Лого в заголовке */
+.logo-img { width: 48px; height: 48px; border-radius: 10px; object-fit: contain; display: block; }
+
+.nav { display: flex; gap: var(--space-12); margin-top: var(--space-12); }
+.nav .tab { border: 1px solid var(--border); padding: 10px 14px; border-radius: var(--radius-12); cursor: pointer; background: rgba(255,255,255,0.04); color: var(--text); display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap-target-min); }
+.nav .tab:hover { border-color: rgba(255,255,255,0.2); }
+.nav .tab.active { background: color-mix(in oklab, var(--primary) 14%, transparent); border-color: color-mix(in oklab, var(--primary) 25%, var(--border)); }
+.nav .spacer { flex: 1; }
+
+.content { margin-top: var(--space-16); }
+.content.center { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 140px); }
+
+.card { border: 1px solid var(--border); border-radius: var(--radius-16); padding: 14px; margin-bottom: var(--space-12); background: var(--card); box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 var(--space-12); font-size: var(--fs-16); font-weight: 700; letter-spacing: -0.01em; line-height: var(--lh-title); }
+.card .desc { font-size: var(--fs-13); color: var(--hint); margin: 0 0 var(--space-12); line-height: var(--lh-desc); }
+.empty { border: 1px dashed color-mix(in oklab, var(--hint) 25%, var(--border)); background: color-mix(in oklab, var(--card) 96%, var(--bg)); border-radius: var(--radius-12); padding: var(--space-12); display: flex; align-items: center; gap: var(--space-12); color: color-mix(in oklab, var(--hint) 90%, transparent); margin-bottom: var(--space-12); }
+.empty .icon { font-size: 18px; }
+.section-title { font-size: var(--fs-13); color: var(--hint); margin: var(--space-12) 0 8px; line-height: 1.4; }
+.row { display: flex; gap: var(--space-12); }
+.col { flex: 1; }
+
+.form { display: flex; flex-direction: column; }
+.form label { display: block; font-size: var(--fs-12); margin-bottom: 6px; color: var(--hint); }
+.form input, .form select { width: 100%; padding: var(--space-12) var(--space-12); border-radius: var(--radius-12); border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 92%, var(--bg)); color: var(--text); box-sizing: border-box; }
+.form input::placeholder { color: color-mix(in oklab, var(--hint) 75%, transparent); }
+.form .helper { font-size: 12px; color: var(--hint); }
+
+.form .send-btn { align-self: center; margin-top: var(--space-12); }
+
+.form-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: var(--space-12); }
+
+/* Ошибки формы */
+.error-msg { font-size: var(--fs-12); color: var(--error); }
+.form input.invalid, .form select.invalid, .form textarea.invalid { border-color: color-mix(in oklab, var(--error) 60%, var(--border)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--error) 20%, transparent); background: color-mix(in oklab, var(--card) 96%, var(--bg)); }
+
+.send-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: var(--primary-contrast); border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border)); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); font-weight: 700; min-height: var(--tap-target-min); }
+.mini { font-size: var(--fs-12); color: var(--hint); line-height: 1.4; }
+
+.workout-item { display: flex; align-items: center; justify-content: space-between; }
+.workout-item .meta { color: var(--hint); font-size: var(--fs-12); }
+.bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 0px);
+  margin: 0 auto;
+  max-width: 960px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-top-left-radius: var(--radius-16);
+  border-top-right-radius: var(--radius-16);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  animation: rise 160ms cubic-bezier(.2,.8,.2,1);
+  z-index: 20;
+}
+
+@keyframes rise {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+/* --- GymDiary visual enhancements (override) --- */
+.nav .tab { transition: border-color 0.15s ease, background-color 0.15s ease; }
+.nav .tab:hover:not(.active) { background: color-mix(in oklab, var(--primary) 8%, transparent); }
+.nav .tab.active { background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 10%, transparent), color-mix(in oklab, var(--primary) 18%, transparent)); }
+.nav .tab:focus-visible { outline: 3px auto color-mix(in oklab, var(--primary) 32%, transparent); }
+
+.card:hover { border-color: color-mix(in oklab, var(--primary) 18%, var(--border)); }
+
+.form textarea { width: 100%; padding: var(--space-12) var(--space-12); border-radius: var(--radius-12); border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 92%, var(--bg)); color: var(--text); box-sizing: border-box; transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
+.form input:focus, .form select:focus, .form textarea:focus { border-color: color-mix(in oklab, var(--primary) 35%, var(--border)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 20%, transparent); background: color-mix(in oklab, var(--card) 96%, var(--bg)); }
+
+.send-btn { background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 14%, transparent), color-mix(in oklab, var(--primary) 34%, transparent)); border: 1px solid color-mix(in oklab, var(--primary) 26%, var(--border)); box-shadow: 0 10px 24px color-mix(in oklab, var(--primary) 20%, transparent); transition: transform 0.06s ease, box-shadow 0.2s ease, filter 0.2s ease; }
+.send-btn:hover { filter: brightness(1.02); box-shadow: 0 12px 28px color-mix(in oklab, var(--primary) 26%, transparent); }
+.send-btn:active { transform: translateY(1px); }
+.send-btn:focus-visible { outline: 3px auto color-mix(in oklab, var(--primary) 40%, transparent); }
+.send-btn:disabled { opacity: 0.6; cursor: not-allowed; filter: none; transform: none; box-shadow: none; }
+
+@media (prefers-color-scheme: light) {
+  .send-btn {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 20%, transparent), color-mix(in oklab, var(--primary) 46%, transparent));
+    border: 1px solid color-mix(in oklab, var(--primary) 34%, var(--border));
+  }
+}

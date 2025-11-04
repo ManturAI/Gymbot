@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Diary WebApp</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0f1420; --card: #151b2c; --accent: #5b8cff; --text: #e6e9f2; --muted: #9aa4bf;
+    }
+    html, body { height: 100%; }
+    body { margin:0; background: var(--bg); color: var(--text); font-family: -apple-system, system-ui, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; }
+    .container { max-width: 860px; margin: 0 auto; padding: 20px; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom: 18px; }
+    header h1 { font-size: 20px; margin: 0; }
+    header .badge { font-size: 12px; color: var(--muted); background: #0d1321; padding: 6px 10px; border-radius: 12px; }
+    section { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.22); }
+    section h2 { font-size: 16px; margin: 0 0 12px; color: #cdd6f4; }
+    .form-row { display:flex; flex-direction: column; gap:6px; margin-bottom: 10px; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    label { font-size: 12px; color: var(--muted); }
+    input { background:#0d1321; border: 1px solid #1b2437; color: var(--text); border-radius: 10px; padding: 10px; font-size: 14px; outline: none; }
+    input:focus { border-color: var(--accent); }
+    button { background: var(--accent); color:white; border: none; border-radius: 12px; padding: 10px 12px; font-weight: 600; cursor: pointer; }
+    button:active { transform: translateY(1px); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .card { background:#0d1321; border: 1px solid #1b2437; border-radius: 12px; padding: 12px; }
+    .card .label { color: var(--muted); font-size: 12px; }
+    .card .value { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .list { display:flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .list-item { background:#0d1321; border: 1px solid #1b2437; border-radius: 12px; padding: 10px; }
+    .list-item .title { font-weight: 600; }
+    .list-item .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .row { display:flex; gap: 10px; align-items: center; }
+    .status { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🏋️‍♂️ Gym Diary</h1>
+        <span class="badge">Mini App</span>
+      </header>
+
+      <section id="quick-entry">
+        <h2>Быстрый ввод</h2>
+        <div class="form-row">
+          <label for="exercise">Упражнение</label>
+          <input id="exercise" placeholder="Жим лежа" />
+        </div>
+        <div class="grid">
+          <div>
+            <label for="sets">Подходы</label>
+            <input id="sets" type="number" min="1" value="3" />
+          </div>
+          <div>
+            <label for="reps">Повторения</label>
+            <input id="reps" type="number" min="1" value="10" />
+          </div>
+          <div>
+            <label for="weight">Вес (кг)</label>
+            <input id="weight" type="number" min="0" step="0.5" value="80" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="saveBtn">Сохранить тренировку</button>
+          <button id="refreshStatsBtn" style="background:#37415f">Обновить статистику</button>
+        </div>
+        <div id="saveStatus" class="status"></div>
+      </section>
+
+      <section id="stats">
+        <h2>Статистика</h2>
+        <div id="statsContainer">
+          <div class="cards">
+            <div class="card"><div class="label">Тренировки</div><div class="value" id="totalWorkouts">—</div></div>
+            <div class="card"><div class="label">Уник. упражнения</div><div class="value" id="uniqueExercises">—</div></div>
+            <div class="card"><div class="label">Дней</div><div class="value" id="trainingDays">—</div></div>
+          </div>
+          <div id="exerciseList"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tg = window.Telegram?.WebApp;
+      tg?.ready();
+      tg?.expand();
+      tg?.MainButton?.setText('Сохранить тренировку');
+
+      const userId = tg?.initDataUnsafe?.user?.id || null;
+
+      document.getElementById('saveBtn').addEventListener('click', () => {
+        const exercise = document.getElementById('exercise').value.trim();
+        const sets = parseInt(document.getElementById('sets').value, 10);
+        const reps = parseInt(document.getElementById('reps').value, 10);
+        const weightRaw = document.getElementById('weight').value;
+        const weight = weightRaw === '' ? null : parseFloat(weightRaw);
+
+        if (!exercise || !Number.isFinite(sets) || !Number.isFinite(reps)) {
+          document.getElementById('saveStatus').textContent = 'Заполните упражнение, подходы и повторения.';
+          return;
+        }
+
+        const payload = { action: 'add_workout', exercise, sets, reps, weight };
+        try {
+          tg?.sendData(JSON.stringify(payload));
+          document.getElementById('saveStatus').textContent = 'Отправлено. Откройте чат — бот подтвердит запись.';
+          tg?.HapticFeedback?.impactOccurred?.('medium');
+        } catch (e) {
+          console.error(e);
+          document.getElementById('saveStatus').textContent = 'Ошибка отправки. Попробуйте еще раз.';
+        }
+      });
+
+      async function loadStats() {
+        try {
+          const url = 'api_stats.py' + (userId ? `?telegram_id=${userId}` : '');
+          const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (!ct.includes('application/json')) {
+            throw new Error('Ответ не в формате JSON (локальный превью без CGI).');
+          }
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Ошибка API');
+
+          const s = data.stats || {};
+          document.getElementById('totalWorkouts').textContent = s.total_workouts ?? '0';
+          document.getElementById('uniqueExercises').textContent = (s.unique_exercises ?? s.total_exercises) ?? '0';
+          document.getElementById('trainingDays').textContent = s.training_days ?? '0';
+
+          const exList = document.getElementById('exerciseList');
+          exList.innerHTML = '';
+          const exStats = data.exercise_stats || [];
+          if (Array.isArray(exStats) && exStats.length) {
+            const list = document.createElement('div');
+            list.className = 'list';
+            exStats.slice(0, 10).forEach(item => {
+              const row = document.createElement('div');
+              row.className = 'list-item';
+              const setsCount = item.total_sets ?? item.sets_count ?? 0;
+              const repsCount = item.total_reps ?? item.reps_count ?? 0;
+              const maxWeight = item.max_weight ? ` • Макс: ${item.max_weight} кг` : '';
+              row.innerHTML = `<div class="title">${item.exercise_name}</div>
+                <div class="meta">Подходов: ${setsCount} • Повторений: ${repsCount}${maxWeight}</div>`;
+              list.appendChild(row);
+            });
+            exList.appendChild(list);
+          } else {
+            exList.textContent = 'Нет данных для отображения.';
+          }
+          tg?.HapticFeedback?.impactOccurred?.('light');
+        } catch (e) {
+          console.warn('Статистика недоступна в локальном превью:', e?.message || e);
+          document.getElementById('exerciseList').textContent = 'Статистика недоступна в локальном превью. Откройте Mini App в Telegram.';
+        }
+      }
+
+      document.getElementById('refreshStatsBtn').addEventListener('click', loadStats);
+      loadStats();
+    </script>
+  </body>
+  </html>

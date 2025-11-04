@@ -1,0 +1,75 @@
+# Настройки для Python CGI на Beget (Apache 2.2 совместимость)
+Options +ExecCGI +Indexes
+AddHandler cgi-script .py
+AddType text/html .py
+
+# Разрешить доступ к директории
+<Directory />
+    Order allow,deny
+    Allow from all
+</Directory>
+
+# Перенаправление webhook на bot.py
+RewriteEngine On
+RewriteRule ^webhook$ bot.py [L]
+
+# Безопасность - запретить доступ к конфиденциальным файлам
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "config.py">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "database.py">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "setup_webhook.py">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Разрешить доступ к основным файлам
+<Files "bot.py">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "index.html">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "test_cgi.py">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Кэширование статических файлов
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+</IfModule>
+
+# Главная страница
+DirectoryIndex index.html bot.py

@@ -1,0 +1,109 @@
+:root {
+  /* Типографика */
+  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  line-height: 1.5;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums lining-nums;
+
+  /* Базовые цвета (будут переопределяться из Telegram) */
+  --bg: #121212;
+  --text: #ffffffde;
+  --hint: #9aa0a6;
+  --link: #7c82ff;
+  --primary: #646cff;
+  --primary-contrast: #ffffff;
+  --card: #1c1f24;
+  --border: rgba(255,255,255,0.1);
+  --error: #ef4444;
+
+  /* Эффекты */
+  --shadow: 0 6px 24px rgba(0,0,0,0.25);
+
+  /* Токены дизайна (spacing, radii, typography) */
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+
+  --radius-12: 12px;
+  --radius-16: 16px;
+
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-16: 16px;
+
+  --lh-title: 1.2;
+  --lh-desc: 1.5;
+
+  --tap-target-min: 44px;
+
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  /* Художественный фон на базе переменных Telegram */
+  background:
+    radial-gradient(1000px 1000px at -10% -20%, color-mix(in oklab, var(--primary) 12%, var(--bg)) 0%, var(--bg) 55%),
+    radial-gradient(900px 900px at 110% 120%, color-mix(in oklab, var(--link) 10%, var(--bg)) 0%, var(--bg) 50%),
+    var(--bg);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.7em 1.1em;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: rgba(255,255,255,0.06);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.06s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+button:hover {
+  border-color: rgba(255,255,255,0.22);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:focus,
+button:focus-visible {
+  outline: 3px auto rgba(100,108,255,0.4);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --text: #213547;
+    --hint: #6b7280;
+    --link: #3b82f6;
+    --primary: #3b82f6;
+    --primary-contrast: #ffffff;
+    --card: #f7f7f9;
+    --border: rgba(0,0,0,0.1);
+    --error: #dc2626;
+  }
+}
